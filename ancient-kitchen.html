@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ancient Kitchen Remedies - Natural Healing Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #f9f0d9, #f8e6c3);
+            color: #5a3921;
+            line-height: 1.7;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Decorative elements */
+        .leaf-decoration {
+            position: fixed;
+            opacity: 0.05;
+            font-size: 10rem;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .leaf-1 { top: 10%; left: 5%; transform: rotate(-20deg); }
+        .leaf-2 { top: 15%; right: 5%; transform: rotate(15deg); }
+        .leaf-3 { bottom: 10%; left: 10%; transform: rotate(10deg); }
+        .leaf-4 { bottom: 15%; right: 10%; transform: rotate(-15deg); }
+        
+        /* Navigation */
+        nav {
+            background: rgba(139, 69, 19, 0.9);
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f9f0d9;
+            text-decoration: none;
+        }
+        
+        .logo i {
+            color: #f8e6c3;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: #f9f0d9;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            border-radius: 30px;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(205, 133, 63, 0.5);
+            transform: translateY(-3px);
+        }
+        
+        /* Main container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        /* Hero section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            margin: 30px 0;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #8B4513;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .hero .subtitle {
+            font-size: 1.8rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+            color: #5a3921;
+        }
+        
+        .intro {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #CD853F;
+        }
+        
+        .highlight {
+            background: rgba(205, 133, 63, 0.2);
+            padding: 25px;
+            border-radius: 15px;
+            font-style: italic;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.2rem;
+            border: 1px dashed #8B4513;
+        }
+        
+        /* Search Section */
+        .search-section {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            border: 2px solid rgba(139, 69, 19, 0.3);
+        }
+        
+        .search-container {
+            display: flex;
+            width: 100%;
+            position: relative;
+        }
+        
+        .search-container i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8B4513;
+            font-size: 1.5rem;
+        }
+        
+        #search-input {
+            width: 100%;
+            padding: 20px 20px 20px 60px;
+            border: none;
+            background: transparent;
+            font-size: 1.2rem;
+            color: #5a3921;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        #search-input::placeholder {
+            color: #8B4513;
+            opacity: 0.7;
+        }
+        
+        #search-input:focus {
+            background: rgba(205, 133, 63, 0.1);
+        }
+        
+        .search-info {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #8B4513;
+            font-style: italic;
+        }
+        
+        /* Remedies grid */
+        .remedies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .remedy-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            border: 1px solid #e8d4b4;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            transform-origin: top;
+        }
+        
+        .remedy-card.hidden {
+            display: none;
+        }
+        
+        .remedy-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .remedy-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #8B4513, #CD853F);
+        }
+        
+        .remedy-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+            border-bottom: 2px solid #f0e2c9;
+            padding-bottom: 15px;
+        }
+        
+        .remedy-icon {
+            font-size: 2.8rem;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(139, 69, 19, 0.1);
+            color: #8B4513;
+        }
+        
+        .remedy-title {
+            font-size: 1.6rem;
+            color: #8B4513;
+            font-weight: 600;
+        }
+        
+        .remedy-content {
+            flex-grow: 1;
+        }
+        
+        .remedy-content p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+        
+        .benefit {
+            background: rgba(205, 133, 63, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 3px solid #CD853F;
+            font-size: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(139, 69, 19, 0.1);
+            border-radius: 15px;
+            font-size: 1.1rem;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .remedies-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .remedy-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .search-section {
+                border-radius: 20px;
+            }
+        }
+        
+        /* Animation for remedy cards */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .remedy-card {
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        /* Create staggered animation */
+        .remedy-card:nth-child(1) { animation-delay: 0.1s; }
+        .remedy-card:nth-child(2) { animation-delay: 0.2s; }
+        .remedy-card:nth-child(3) { animation-delay: 0.3s; }
+        .remedy-card:nth-child(4) { animation-delay: 0.4s; }
+        .remedy-card:nth-child(5) { animation-delay: 0.5s; }
+        .remedy-card:nth-child(6) { animation-delay: 0.6s; }
+        .remedy-card:nth-child(7) { animation-delay: 0.7s; }
+        .remedy-card:nth-child(8) { animation-delay: 0.8s; }
+        .remedy-card:nth-child(9) { animation-delay: 0.9s; }
+        .remedy-card:nth-child(10) { animation-delay: 1.0s; }
+        
+        /* Back button */
+        .back-button {
+            display: inline-block;
+            background: #8B4513;
+            color: #f9f0d9;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            border: 2px solid #8B4513;
+        }
+        
+        .back-button:hover {
+            background: transparent;
+            color: #8B4513;
+            transform: translateY(-3px);
+        }
+        
+        /* No results message */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+        
+        .no-results i {
+            font-size: 3rem;
+            color: #8B4513;
+            margin-bottom: 20px;
+        }
+        
+        .no-results p {
+            font-size: 1.2rem;
+            color: #5a3921;
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative elements -->
+    <div class="leaf-decoration leaf-1">
+        <i class="fas fa-leaf"></i>
+    </div>
+    <div class="leaf-decoration leaf-2">
+        <i class="fas fa-mortar-pestle"></i>
+    </div>
+    <div class="leaf-decoration leaf-3">
+        <i class="fas fa-seedling"></i>
+    </div>
+    <div class="leaf-decoration leaf-4">
+        <i class="fas fa-spa"></i>
+    </div>
+    
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <i class="fas fa-mortar-pestle"></i>
+            Ancient Kitchen
+        </a>
+        <div class="nav-links">
+            <a href="#"><i class="fas fa-home"></i> Home</a>
+            <a href="#"><i class="fas fa-book"></i> Remedies</a>
+            <a href="#"><i class="fas fa-utensils"></i> Recipes</a>
+            <a href="#"><i class="fas fa-info-circle"></i> About</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- Hero section -->
+        <section class="hero">
+            <h1>Ancient Kitchen Remedies</h1>
+            <p class="subtitle">Simple Remedies from Your Kitchen Shelf</p>
+            
+            <div class="intro">
+                <p>Passed down through generations, these food-based remedies offer natural healing without chemicals. Easy to make, safe to use, and incredibly effective — all using ingredients already in your kitchen.</p>
+                
+                <div class="highlight">
+                    "The Ancient Kitchen is where forgotten ingredients, timeless recipes, and sacred traditions come together to nourish the body, calm the mind, and honor the wisdom of our roots."
+                </div>
+            </div>
+        </section>
+        
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search remedies by name or symptom...">
+            </div>
+        </div>
+        <div class="search-info">
+            <p>Search for remedies by name, ingredient, or symptom (e.g. "cough", "hair", "indigestion")</p>
+        </div>
+        
+        <!-- Remedies grid -->
+        <section>
+            <h2 style="text-align: center; font-size: 2.5rem; color: #8B4513; margin-bottom: 30px; position: relative;">
+                <i class="fas fa-heart" style="color: #CD853F; margin-right: 15px;"></i>
+                Natural Healing Remedies
+                <div style="height: 4px; width: 100px; background: linear-gradient(to right, #8B4513, #CD853F); margin: 10px auto 0;"></div>
+            </h2>
+            
+            <div class="remedies-grid">
+                <!-- Remedy 1 -->
+                <div class="remedy-card" data-search="tulsi leaves cough cold immunity antibacterial antiviral">
+                    <div class="remedy-header">
+                        <div class="remedy-icon">🌿</div>
+                        <h2 class="remedy-title">Tulsi Leaves for Cough & Cold</h2>
+                    </div>
+                    <div class="remedy-content">
+                        <p>Chew 3–5 fresh tulsi leaves daily or boil in water to make a herbal tea.</p>
+                        <div class="benefit">
+                            <strong>Why it works:</strong> Tulsi is antibacterial, anti-viral, and boosts immunity.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Remedy 2 -->
+                <div class="remedy-card" data-search="garlic honey sore throat bacteria soothing">
+                    <div class="remedy-header">
+                        <div class="remedy-icon">🧄</div>
+                        <h2 class="remedy-title">Garlic with Honey for Sore Throat</h2>
+                    </div>
+                    <div class="remedy-content">
+                        <p>Crush a garlic clove and mix with one spoon of honey. Take it once or twice a day.</p>
+                        <div class="benefit">
+                            <strong>Why it works:</strong> Garlic kills bacteria, and honey soothes the throat.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Remedy 3 -->
+                <div class="remedy-card" data-search="lemon black salt indigestion gas acidity digestion">
+                    <div class="remedy-header">
+                        <div class="remedy-icon">🍋</div>
+                        <h2 class="remedy-title">Lemon & Black Salt for Indigestion</h2>
+                    </div>
+                    <div class="remedy-content">
+                        <p>Squeeze half a lemon into warm water with a pinch of black salt. Drink after meals.</p>
+                        <div class="benefit">
+                            <strong>Why it works:</strong> Aids digestion, reduces gas and acidity.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Remedy 4 -->
+                <div class="remedy-card" data-search="jeera water cumin bloating digestion enzymes">
+                    <div class="remedy-header">
+                        <div class="remedy-icon">🌾</div>
+                        <h2 class="remedy-title">Jeera Water (Cumin) for Bloating</h2>
+                    </div>
+                    <div class="remedy-content">
+                        <p>Boil 1 tsp of cumin seeds in water, strain and sip slowly.</p>
+                        <div class="benefit">
+                            <strong>Why it works:</strong> Stimulates digestive enzymes and reduces bloating.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Remedy 5 -->
+                <div class="remedy-card" data-search="ajwain carom seeds stomach ache gas cramps indigestion">
+                    <div class="remedy-header">
+                        <div class="remedy-icon">🌶</div>
+                        <h2 class="remedy-title">Ajwain (Carom Seeds) for Stomach Ache</h2>
+                    </div>
+                    <div class="remedy-content">
+                        <p>Chew 1 tsp of ajwain with a pinch of salt or take with warm water.</p>
+                        <div class="benefit">
+                            <strong>Why it works:</strong> Relieves gas, cramps, and indigestion.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Remedy 6 -->
+                <div class="remedy-card" data-search="haldi milk turmeric body pain sleep inflammation">
+                    <div class="remedy-header">
+                        <div class="remedy-icon">🥛</div>
+                        <h2 class="remedy-title">Haldi Milk for Body Pain & Sleep</h2>
+                    </div>
+                    <div class="remedy-content">
+                        <p>Mix ½ tsp turmeric in warm milk and drink before bedtime.</p>
+                        <div class="benefit">
+                            <strong>Why it works:</strong> Reduces inflammation, calms the body, and helps sleep.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Remedy 7 -->
+                <div class="remedy-card" data-search="banana ghee constipation laxative bowel movement">
+                    <div class="remedy-header">
+                        <div class="remedy-icon">🍌</div>
+                        <h2 class="remedy-title">Banana with Ghee for Constipation</h2>
+                    </div>
+                    <div class="remedy-content">
+                        <p>Mash one ripe banana with a spoon of ghee. Consume on an empty stomach.</p>
+                        <div class="benefit">
+                            <strong>Why it works:</strong> Natural laxative that eases bowel movement.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Remedy 8 -->
+                <div class="remedy-card" data-search="raw potato juice acne pimples inflammation blemishes skin">
+                    <div class="remedy-header">
+                        <div class="remedy-icon">🧊</div>
+                        <h2 class="remedy-title">Raw Potato Juice for Acne & Pimples</h2>
+                    </div>
+                    <div class="remedy-content">
+                        <p>Apply fresh potato juice on acne-prone skin for 10 mins, then rinse.</p>
+                        <div class="benefit">
+                            <strong>Why it works:</strong> Reduces inflammation, clears blemishes.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Remedy 9 -->
+                <div class="remedy-card" data-search="amla juice hair fall immunity vitamin c hair roots">
+                    <div class="remedy-header">
+                        <div class="remedy-icon">🧃</div>
+                        <h2 class="remedy-title">Amla Juice for Hair Fall & Immunity</h2>
+                    </div>
+                    <div class="remedy-content">
+                        <p>Mix 2 tsp of fresh amla juice with water and drink in the morning.</p>
+                        <div class="benefit">
+                            <strong>Why it works:</strong> Rich in Vitamin C, strengthens hair roots and boosts immunity.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Remedy 10 -->
+                <div class="remedy-card" data-search="onion juice hair regrowth blood flow scalp hair follicles">
+                    <div class="remedy-header">
+                        <div class="remedy-icon">🧅</div>
+                        <h2 class="remedy-title">Onion Juice for Hair Regrowth</h2>
+                    </div>
+                    <div class="remedy-content">
+                        <p>Apply onion juice on the scalp once a week, leave for 30 mins, and wash.</p>
+                        <div class="benefit">
+                            <strong>Why it works:</strong> Promotes blood flow to the scalp and stimulates hair follicles.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- No results message -->
+                <div class="no-results" id="no-results">
+                    <i class="fas fa-search"></i>
+                    <p>No remedies found matching your search. Try different keywords.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="#" class="back-button">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Passed down through generations • Natural healing without chemicals • Safe and effective</p>
+            <p>© 2023 Ancient Kitchen Remedies. All wisdom preserved.</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Add subtle animation to remedy cards on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.remedy-card');
+            
+            cards.forEach((card, index) => {
+                // Set initial state for animation
+                card.style.opacity = "0";
+                card.style.transform = "translateY(30px)";
+                
+                // Animate in with delay
+                setTimeout(() => {
+                    card.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+                    card.style.opacity = "1";
+                    card.style.transform = "translateY(0)";
+                }, 150 * index);
+            });
+            
+            // Setup search functionality
+            const searchInput = document.getElementById('search-input');
+            const remedyCards = document.querySelectorAll('.remedy-card');
+            const noResults = document.getElementById('no-results');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                let foundResults = false;
+                
+                remedyCards.forEach(card => {
+                    const cardSearchData = card.getAttribute('data-search').toLowerCase();
+                    const cardTitle = card.querySelector('.remedy-title').textContent.toLowerCase();
+                    
+                    if (cardSearchData.includes(searchTerm) || cardTitle.includes(searchTerm)) {
+                        card.classList.remove('hidden');
+                        foundResults = true;
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+                
+                // Show/hide no results message
+                if (foundResults || searchTerm === '') {
+                    noResults.style.display = 'none';
+                } else {
+                    noResults.style.display = 'block';
+                }
+            });
+            
+            // Focus on search input when page loads
+            searchInput.focus();
+        });
+    </script>
+</body>
+</html>

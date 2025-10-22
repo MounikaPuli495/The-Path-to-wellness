@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BalanceNest - Nutrition Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FFFFFF;
+            --secondary: #FF6B9E;
+            --accent: #dc7dff;
+            --success: #642fd5;
+            --dark: #F5F5F5;
+            --light: #E0E0E0;
+            --text: #333333;
+            --border-radius: 20px;
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background: var(--dark);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .back-button {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .back-button:hover {
+            color: var(--accent);
+        }
+        
+        .back-button i {
+            margin-right: 8px;
+        }
+        
+        .tracker-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .tracker-header h2 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .tracker-header p {
+            color: var(--text);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .tracker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .tracker-card {
+            background: var(--primary);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 25px;
+            border: 1.5px solid var(--light);
+        }
+        
+        .tracker-card h3 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Food Log Styles */
+        .search-container {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        #food-search {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--light);
+            border-radius: 30px 0 0 30px;
+            background: var(--primary);
+            color: var(--text);
+        }
+        
+        #search-btn {
+            background: var(--secondary);
+            color: var(--primary);
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+        }
+        
+        .food-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .food-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid var(--light);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .food-item:hover {
+            background-color: rgba(220, 125, 255, 0.1);
+        }
+        
+        .food-item.selected {
+            background-color: rgba(220, 125, 255, 0.2);
+            border-left: 3px solid var(--accent);
+        }
+        
+        .food-info h4 {
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+        
+        .food-info p {
+            color: var(--text);
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        .add-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .add-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Meal Log Styles */
+        .meal-tabs {
+            display: flex;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--light);
+        }
+        
+        .meal-tab {
+            padding: 8px 15px;
+            background: none;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s;
+        }
+        
+        .meal-tab:hover {
+            color: var(--secondary);
+        }
+        
+        .meal-tab.active {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .meal-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--secondary);
+        }
+        
+        .meal-content {
+            display: none;
+        }
+        
+        .meal-content.active {
+            display: block;
+        }
+        
+        .consumed-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--light);
+        }
+        
+        .remove-btn {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .remove-btn:hover {
+            transform: scale(1.2);
+        }
+        
+        .empty-message {
+            color: var(--text);
+            opacity: 0.6;
+            text-align: center;
+            padding: 20px 0;
+        }
+        
+        /* Nutrition Summary Styles */
+        .summary-stats {
+            margin-bottom: 20px;
+        }
+        
+        .stat-item {
+            margin-bottom: 15px;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .stat-label {
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+        
+        .stat-progress {
+            height: 8px;
+            background: var(--light);
+            border-radius: 4px;
+            margin: 5px 0;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: var(--success);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        .stat-target {
+            color: var(--text);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        .macros {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .macro-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .macro-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+        
+        .macro-icon.carbs {
+            background: rgba(255, 193, 7, 0.2);
+            color: #FFC107;
+        }
+        
+        .macro-icon.protein {
+            background: rgba(33, 150, 243, 0.2);
+            color: #2196F3;
+        }
+        
+        .macro-icon.fat {
+            background: rgba(233, 30, 99, 0.2);
+            color: #E91E63;
+        }
+        
+        .macro-value {
+            font-weight: 700;
+            color: var(--text);
+        }
+        
+        .macro-label {
+            color: var(--text);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        /* Water Tracker Styles */
+        .water-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .water-glasses {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .water-glass {
+            width: 50px;
+            height: 50px;
+            background: rgba(33, 150, 243, 0.2);
+            color: #2196F3;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .water-glass:hover {
+            transform: scale(1.1);
+        }
+        
+        .water-glass.empty {
+            opacity: 0.3;
+        }
+        
+        .water-summary {
+            text-align: center;
+        }
+        
+        .water-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .water-target {
+            color: var(--text);
+            opacity: 0.7;
+        }
+        
+        /* Custom Food Input */
+        .custom-food-form {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.8);
+            border-radius: var(--border-radius);
+        }
+        
+        .custom-food-form h4 {
+            margin-top: 0;
+            color: var(--accent);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--light);
+            border-radius: 8px;
+        }
+        
+        .save-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="nutrivibe.html" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back to NutriVibe
+        </a>
+        
+        <div class="tracker-header">
+            <h2><i class="fas fa-utensils"></i> Nutrition Tracker</h2>
+            <p>Track your daily food intake, monitor nutritional values, and maintain a balanced diet</p>
+        </div>
+        
+        <div class="tracker-grid">
+            <!-- Food Log Section -->
+            <div class="tracker-card food-log">
+                <h3><i class="fas fa-search"></i> Food Search</h3>
+                <div class="search-container">
+                    <input type="text" id="food-search" placeholder="Search for food...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="food-list">
+                    <div class="food-item">
+                        <div class="food-info">
+                            <h4>Apple</h4>
+                            <p>95 kcal | Carbs: 25g | Protein: 0.5g | Fat: 0.3g</p>
+                        </div>
+                        <button class="add-btn"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <div class="food-item">
+                        <div class="food-info">
+                            <h4>Grilled Chicken Breast</h4>
+                            <p>165 kcal | Carbs: 0g | Protein: 31g | Fat: 3.6g</p>
+                        </div>
+                        <button class="add-btn"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <div class="food-item">
+                        <div class="food-info">
+                            <h4>Brown Rice (1 cup cooked)</h4>
+                            <p>216 kcal | Carbs: 45g | Protein: 5g | Fat: 1.8g</p>
+                        </div>
+                        <button class="add-btn"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Custom Food Form -->
+                <div class="custom-food-form">
+                    <h4><i class="fas fa-plus-circle"></i> Add Custom Food</h4>
+                    <div class="form-group">
+                        <label for="custom-food-name">Food Name</label>
+                        <input type="text" id="custom-food-name" placeholder="e.g., Avocado Toast">
+                    </div>
+                    <div class="form-group">
+                        <label for="custom-food-calories">Calories</label>
+                        <input type="number" id="custom-food-calories" placeholder="kcal">
+                    </div>
+                    <div class="form-group">
+                        <label>Macronutrients (grams)</label>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                            <input type="number" id="custom-food-carbs" placeholder="Carbs">
+                            <input type="number" id="custom-food-protein" placeholder="Protein">
+                            <input type="number" id="custom-food-fat" placeholder="Fat">
+                        </div>
+                    </div>
+                    <button class="save-btn" id="save-custom-food">Save Food</button>
+                </div>
+            </div>
+            
+            <!-- Today's Meals Section -->
+            <div class="tracker-card todays-meals">
+                <h3><i class="fas fa-calendar-day"></i> Today's Meals</h3>
+                <div class="meal-tabs">
+                    <button class="meal-tab active" data-meal="breakfast">Breakfast</button>
+                    <button class="meal-tab" data-meal="lunch">Lunch</button>
+                    <button class="meal-tab" data-meal="dinner">Dinner</button>
+                    <button class="meal-tab" data-meal="snacks">Snacks</button>
+                </div>
+                <div class="meal-content active" id="breakfast">
+                    <div class="consumed-item">
+                        <span>2 x Scrambled Eggs</span>
+                        <span>140 kcal</span>
+                        <button class="remove-btn"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="consumed-item">
+                        <span>1 slice Whole Wheat Toast</span>
+                        <span>80 kcal</span>
+                        <button class="remove-btn"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="meal-content" id="lunch">
+                    <p class="empty-message">No foods logged for lunch yet</p>
+                </div>
+                <div class="meal-content" id="dinner">
+                    <p class="empty-message">No foods logged for dinner yet</p>
+                </div>
+                <div class="meal-content" id="snacks">
+                    <div class="consumed-item">
+                        <span>1 medium Apple</span>
+                        <span>95 kcal</span>
+                        <button class="remove-btn"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Nutrition Summary -->
+            <div class="tracker-card nutrition-summary">
+                <h3><i class="fas fa-chart-pie"></i> Nutrition Summary</h3>
+                <div class="summary-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">1,435</div>
+                        <div class="stat-label">Calories</div>
+                        <div class="stat-progress">
+                            <div class="progress-bar" style="width: 65%;"></div>
+                        </div>
+                        <div class="stat-target">of 2,200 goal</div>
+                    </div>
+                    <div class="macros">
+                        <div class="macro-item">
+                            <div class="macro-icon carbs"><i class="fas fa-bread-slice"></i></div>
+                            <div class="macro-info">
+                                <div class="macro-value">145g</div>
+                                <div class="macro-label">Carbs</div>
+                            </div>
+                        </div>
+                        <div class="macro-item">
+                            <div class="macro-icon protein"><i class="fas fa-drumstick-bite"></i></div>
+                            <div class="macro-info">
+                                <div class="macro-value">78g</div>
+                                <div class="macro-label">Protein</div>
+                            </div>
+                        </div>
+                        <div class="macro-item">
+                            <div class="macro-icon fat"><i class="fas fa-cheese"></i></div>
+                            <div class="macro-info">
+                                <div class="macro-value">42g</div>
+                                <div class="macro-label">Fat</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Water Intake -->
+            <div class="tracker-card water-tracker">
+                <h3><i class="fas fa-tint"></i> Water Intake</h3>
+                <div class="water-container">
+                    <div class="water-glasses">
+                        <div class="water-glass"><i class="fas fa-glass-whiskey"></i></div>
+                        <div class="water-glass"><i class="fas fa-glass-whiskey"></i></div>
+                        <div class="water-glass"><i class="fas fa-glass-whiskey"></i></div>
+                        <div class="water-glass"><i class="fas fa-glass-whiskey"></i></div>
+                        <div class="water-glass empty"><i class="fas fa-glass-whiskey"></i></div>
+                        <div class="water-glass empty"><i class="fas fa-glass-whiskey"></i></div>
+                        <div class="water-glass empty"><i class="fas fa-glass-whiskey"></i></div>
+                        <div class="water-glass empty"><i class="fas fa-glass-whiskey"></i></div>
+                    </div>
+                    <div class="water-summary">
+                        <div class="water-amount">1.0L</div>
+                        <div class="water-target">of 2.0L daily goal</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize variables
+            let selectedFood = null;
+            
+            // Meal Tab Switching
+            const mealTabs = document.querySelectorAll('.meal-tab');
+            mealTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    mealTabs.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // Hide all meal contents
+                    document.querySelectorAll('.meal-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    // Show the corresponding meal content
+                    const mealId = this.getAttribute('data-meal');
+                    document.getElementById(mealId).classList.add('active');
+                });
+            });
+            
+            // Water Intake Tracking
+            const waterGlasses = document.querySelectorAll('.water-glass');
+            waterGlasses.forEach(glass => {
+                glass.addEventListener('click', function() {
+                    this.classList.toggle('empty');
+                    updateWaterSummary();
+                });
+            });
+            
+            // Food Selection
+            const foodItems = document.querySelectorAll('.food-item');
+            foodItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // Don't select if clicking on the add button
+                    if (e.target.closest('.add-btn')) return;
+                    
+                    // Remove selection from all items
+                    foodItems.forEach(i => i.classList.remove('selected'));
+                    
+                    // Add selection to clicked item
+                    this.classList.add('selected');
+                    selectedFood = this;
+                });
+            });
+            
+            // Add Food to Meal
+            const addButtons = document.querySelectorAll('.add-btn');
+            addButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation(); // Prevent triggering food selection
+                    
+                    const foodItem = this.closest('.food-item');
+                    const foodName = foodItem.querySelector('h4').textContent;
+                    const foodInfo = foodItem.querySelector('p').textContent;
+                    const calories = foodInfo.split('|')[0].trim();
+                    
+                    addToMeal(foodName, calories);
+                });
+            });
+            
+            // Remove Food from Meal
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.remove-btn')) {
+                    const itemToRemove = e.target.closest('.consumed-item');
+                    const mealContent = itemToRemove.parentElement;
+                    
+                    itemToRemove.remove();
+                    
+                    // Add empty message if no items left
+                    if (mealContent.children.length === 0) {
+                        const mealType = mealContent.id;
+                        const emptyMsg = document.createElement('p');
+                        emptyMsg.className = 'empty-message';
+                        emptyMsg.textContent = No foods logged for ${mealType} yet;
+                        mealContent.appendChild(emptyMsg);
+                    }
+                    
+                    updateNutritionSummary();
+                }
+            });
+            
+            // Search Functionality
+            document.getElementById('search-btn').addEventListener('click', function() {
+                const searchTerm = document.getElementById('food-search').value.toLowerCase();
+                const foodItems = document.querySelectorAll('.food-item');
+                
+                foodItems.forEach(item => {
+                    const foodName = item.querySelector('h4').textContent.toLowerCase();
+                    if (foodName.includes(searchTerm)) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Save Custom Food
+            document.getElementById('save-custom-food').addEventListener('click', function() {
+                const name = document.getElementById('custom-food-name').value.trim();
+                const calories = document.getElementById('custom-food-calories').value.trim();
+                const carbs = document.getElementById('custom-food-carbs').value || '0';
+                const protein = document.getElementById('custom-food-protein').value || '0';
+                const fat = document.getElementById('custom-food-fat').value || '0';
+                
+                if (!name || !calories) {
+                    alert('Please at least enter food name and calories');
+                    return;
+                }
+                
+                // Create new food item
+                const foodList = document.querySelector('.food-list');
+                const newFoodItem = document.createElement('div');
+                newFoodItem.className = 'food-item';
+                newFoodItem.innerHTML = `
+                    <div class="food-info">
+                        <h4>${name}</h4>
+                        <p>${calories} kcal | Carbs: ${carbs}g | Protein: ${protein}g | Fat: ${fat}g</p>
+                    </div>
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                `;
+                
+                foodList.prepend(newFoodItem);
+                
+                // Add event listeners to new item
+                newFoodItem.addEventListener('click', function(e) {
+                    if (e.target.closest('.add-btn')) return;
+                    foodItems.forEach(i => i.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedFood = this;
+                });
+                
+                newFoodItem.querySelector('.add-btn').addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const foodItem = this.closest('.food-item');
+                    const foodName = foodItem.querySelector('h4').textContent;
+                    const foodInfo = foodItem.querySelector('p').textContent;
+                    const calories = foodInfo.split('|')[0].trim();
+                    addToMeal(foodName, calories);
+                });
+                
+                // Clear form
+                document.getElementById('custom-food-name').value = '';
+                document.getElementById('custom-food-calories').value = '';
+                document.getElementById('custom-food-carbs').value = '';
+                document.getElementById('custom-food-protein').value = '';
+                document.getElementById('custom-food-fat').value = '';
+            });
+            
+            // Helper Functions
+            function addToMeal(foodName, calories) {
+                const activeMeal = document.querySelector('.meal-content.active');
+                const emptyMessage = activeMeal.querySelector('.empty-message');
+                
+                if (emptyMessage) {
+                    emptyMessage.remove();
+                }
+                
+                const newItem = document.createElement('div');
+                newItem.className = 'consumed-item';
+                newItem.innerHTML = `
+                    <span>${foodName}</span>
+                    <span>${calories}</span>
+                    <button class="remove-btn"><i class="fas fa-times"></i></button>
+                `;
+                
+                activeMeal.appendChild(newItem);
+                updateNutritionSummary();
+            }
+            
+            function updateWaterSummary() {
+                const consumedGlasses = document.querySelectorAll('.water-glass:not(.empty)').length;
+                const totalAmount = consumedGlasses * 0.25; // Each glass = 250ml (0.25L)
+                document.querySelector('.water-amount').textContent = ${totalAmount.toFixed(1)}L;
+            }
+            
+            function updateNutritionSummary() {
+                // Calculate total calories
+                let totalCalories = 0;
+                let totalCarbs = 0;
+                let totalProtein = 0;
+                let totalFat = 0;
+                
+                document.querySelectorAll('.consumed-item').forEach(item => {
+                    const caloriesText = item.querySelector('span:nth-child(2)').textContent;
+                    const calories = parseInt(caloriesText) || 0;
+                    totalCalories += calories;
+                });
+                
+                // Update display
+                document.querySelector('.stat-value').textContent = totalCalories;
+                const progressPercent = Math.min((totalCalories / 2200) * 100, 100);
+                document.querySelector('.progress-bar').style.width = ${progressPercent}%;
+                
+                // Update macros (simplified - would need actual macro data)
+                document.querySelectorAll('.macro-value').forEach((el, index) => {
+                    const baseValues = [145, 78, 42]; // Base values
+                    const multiplier = totalCalories / 1435; // Ratio based on initial calories
+                    el.textContent = Math.round(baseValues[index] * multiplier);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
